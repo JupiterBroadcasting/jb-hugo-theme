@@ -1,10 +1,10 @@
-<div class="card">
-  <div class="card-content">
-    <div class="content">
-      <a href="{{ .Params.link }}">
-        <strong>{{ .Title }}</strong><br />
-        {{ .Params.description }}
-      </a>
+<a href="{{ .link }}" target="_blank">
+  <div class="card">
+    <div class="card-content">
+      <div class="content">
+        <strong>{{ .title }}</strong><br />
+        <p >{{ .description }}</p>
+      </div>
     </div>
   </div>
-</div>
+</a>
