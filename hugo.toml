@@ -11,7 +11,7 @@
   shows_active = true
   home_subtitle = "Home to the best shows on Linux, Open Source, Security, Privacy, Community, Development, and News."
   # Footer "Edit this page" link for theme-rendered pages.
-  theme_repo = "https://github.com/goodwinlabs/jb-hugo-theme"
+  theme_repo = "https://github.com/JupiterBroadcasting/jb-hugo-theme"
 
   author = "Jupiter Broadcasting"
   ogimage = "/images/logo.png"

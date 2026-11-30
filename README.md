@@ -1,12 +1,9 @@
 # Jupiter Broadcasting Hugo theme
 
-Shared theme for [jupiterbroadcasting.com](https://github.com/goodwinlabs/jupiterbroadcasting.com) and
-[archive.jupiterbroadcasting.com](https://github.com/goodwinlabs/archive.jupiterbroadcasting.com), consumed as a
+Shared theme for [jupiterbroadcasting.com](https://github.com/JupiterBroadcasting/jupiterbroadcasting.com) and
+[archive.jupiterbroadcasting.com](https://github.com/JupiterBroadcasting/archive.jupiterbroadcasting.com), consumed as a
 [Hugo Module](https://gohugo.io/hugo-modules/). History is carried over from `themes/jb` in the main site
 (`git subtree split -P themes/jb`).
-
-> Proof of concept in the `goodwinlabs` forks. Upstream, replace `goodwinlabs` with `JupiterBroadcasting` in
-> `go.mod`, the sites' `config.toml` imports and the workflows.
 
 ## Use it in a site
 
@@ -14,11 +11,11 @@ Shared theme for [jupiterbroadcasting.com](https://github.com/goodwinlabs/jupite
 # config.toml
 [module]
   [[module.imports]]
-    path = "github.com/goodwinlabs/jb-hugo-theme"
+    path = "github.com/JupiterBroadcasting/jb-hugo-theme"
 ```
 
 ```sh
-hugo mod get github.com/goodwinlabs/jb-hugo-theme@develop
+hugo mod get github.com/JupiterBroadcasting/jb-hugo-theme@<commit>
 ```
 
 Requires Hugo >= 0.169.0 and Go (Hugo Modules use it to fetch). Defaults for every param the theme reads are in
@@ -50,5 +47,5 @@ site.
 
 ## CI
 
-- `ci.yml`: every PR builds **both** sites against the PR's theme (module replacement) and runs each site's
-  non-episode e2e tests.
+- `ci.yml`: every PR builds the archive site against the PR's theme (module replacement) and runs its
+  e2e tests. The main site doesn't import this module yet, so it isn't tested.

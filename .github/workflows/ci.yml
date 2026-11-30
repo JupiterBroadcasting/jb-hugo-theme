@@ -1,5 +1,5 @@
-# Builds both sites' develop against this theme commit and runs each site's own e2e suite, so a theme PR is checked
-# against both sites before it merges.
+# Builds the archive site's develop against this theme commit and runs its e2e suite, so a theme PR is checked
+# against the site before it merges. The main site doesn't import this module yet.
 name: Sites e2e
 
 on:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 env:
-  THEME_MODULE: github.com/goodwinlabs/jb-hugo-theme
+  THEME_MODULE: github.com/JupiterBroadcasting/jb-hugo-theme
 
 jobs:
   e2e:
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: [jupiterbroadcasting.com, archive.jupiterbroadcasting.com]
+        site: [archive.jupiterbroadcasting.com]
     steps:
       - name: Checkout theme
         uses: actions/checkout@v4
@@ -28,7 +28,7 @@ jobs:
       - name: Checkout ${{ matrix.site }} develop
         uses: actions/checkout@v4
         with:
-          repository: goodwinlabs/${{ matrix.site }}
+          repository: JupiterBroadcasting/${{ matrix.site }}
           ref: develop
           path: site
 
