@@ -32,7 +32,7 @@ The theme also ships the emoji-tag content adapter (`content/tags/_content.gotmp
 
 | Branch | Purpose |
 |---|---|
-| `develop` (default) | All theme PRs merge here. Each merge opens a "bump theme" PR into both sites' `develop`. |
+| `develop` (default) | All theme PRs merge here. Each site updates its theme pin by hand. |
 | `main` | What production runs. Merge `develop → main` and tag `vX.Y.Z` alongside a site release. |
 
 ## Local development
@@ -52,6 +52,3 @@ site.
 
 - `ci.yml`: every PR builds **both** sites against the PR's theme (module replacement) and runs each site's
   non-episode e2e tests.
-- `notify-sites.yml`: on push to `develop`, sends `repository_dispatch: theme-updated` to both sites. Needs a
-  `SITE_DISPATCH_TOKEN` secret (fine-grained PAT or GitHub App token with `contents:write` on both site repos).
-  Without it the sites still pick changes up on their hourly bump schedule.
