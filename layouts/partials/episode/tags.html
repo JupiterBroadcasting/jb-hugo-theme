@@ -1,9 +1,10 @@
 {{ range $tag := . }}
   <span class="tag">
     {{ $href := printf "/tags/%s/" (cond (ne (replace $tag " " "-" | urlize ) "") (replace $tag " " "-" | urlize) (replace $tag " " "-" | urlquery)) }}
-    {{ if not (findRE `[\p{L}\p{N}]` $tag) }}
+    {{/* urlize also drops a trailing #: c# became /tags/c/ */}}
+    {{ if or (in $tag "#") (not (findRE `[\p{L}\p{N}]` $tag)) }}
       {{ with site.GetPage (printf "/tags/%s" $tag) }}{{ $href = .RelPermalink }}{{ end }}
     {{ end }}
-    <a href="{{ $href }}">{{$tag}}</a>
+    <a href="{{ replace $href "#" "%23" }}">{{$tag}}</a>
   </span>
 {{ end }}
