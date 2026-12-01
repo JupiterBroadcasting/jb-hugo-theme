@@ -27,10 +27,8 @@ The theme also ships the emoji-tag content adapter (`content/tags/_content.gotmp
 
 ## Branches and releases
 
-| Branch | Purpose |
-|---|---|
-| `develop` (default) | All theme PRs merge here. Each site updates its theme pin by hand. |
-| `main` | What production runs. Merge `develop → main` and tag `vX.Y.Z` alongside a site release. |
+All theme PRs merge into `main`, the default branch. Each site pins an exact theme commit in `go.mod` and updates it by
+hand, so a merge reaches a site only when that site moves its pin.
 
 ## Local development
 

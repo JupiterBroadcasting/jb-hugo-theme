@@ -13,6 +13,10 @@
   # Footer "Edit this page" link for theme-rendered pages.
   theme_repo = "https://github.com/JupiterBroadcasting/jb-hugo-theme"
 
+  # <meta name="robots"> and googlebot value
+  robots = "index,follow"
+  # The <head> RSS link uses feed.rss unless a site sets head_feed, e.g. to its own "/index.xml"
+
   author = "Jupiter Broadcasting"
   ogimage = "/images/logo.png"
   analytics = "https://plausible.ktz.cloud/js/plausible.js"

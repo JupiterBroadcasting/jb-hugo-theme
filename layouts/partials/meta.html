@@ -78,8 +78,9 @@
   <!-- <link href="{{ .Permalink }}" rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" />
   <link href="{{ .Permalink }}" rel="feed" type="application/rss+xml" title="{{ $.Site.Title }}" /> -->
 {{/* end */}}
-<link href="{{ .Site.Params.feed.rss }}" rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" />
-<link href="{{ .Site.Params.feed.rss }}" rel="feed" type="application/rss+xml" title="{{ $.Site.Title }}" />
+{{ $headFeed := .Site.Params.head_feed | default .Site.Params.feed.rss -}}
+<link href="{{ $headFeed }}" rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" />
+<link href="{{ $headFeed }}" rel="feed" type="application/rss+xml" title="{{ $.Site.Title }}" />
 
 <!-- Meta Pages -->
 <meta property="og:type" content="website" />
@@ -112,5 +113,5 @@ bookmark/history favicon defaults to apple-touch-icon -->
 
 <!-- Search Engine Crawler -->
 
-<meta name="robots" content="index,follow" />
-<meta name="googlebot" content="index,follow" />
+<meta name="robots" content="{{ .Site.Params.robots }}" />
+<meta name="googlebot" content="{{ .Site.Params.robots }}" />
