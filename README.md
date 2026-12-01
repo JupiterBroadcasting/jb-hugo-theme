@@ -27,8 +27,12 @@ The theme also ships the emoji-tag content adapter (`content/tags/_content.gotmp
 
 ## Branches and releases
 
-All theme PRs merge into `main`, the default branch. Each site pins an exact theme commit in `go.mod` and updates it by
+All theme PRs merge into `main`, the default branch. Each site pins a theme release in `go.mod` and updates it by
 hand, so a merge reaches a site only when that site moves its pin.
+
+To release: create a GitHub release on `main` with the next `vX.Y.Z` tag (`gh release create vX.Y.Z --target main`),
+then open a PR in each site that runs `hugo mod get github.com/JupiterBroadcasting/jb-hugo-theme@vX.Y.Z` and
+`hugo mod tidy`. Releases so far are listed on the [releases page](https://github.com/JupiterBroadcasting/jb-hugo-theme/releases).
 
 ## Local development
 
