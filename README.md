@@ -15,7 +15,7 @@ Shared theme for [jupiterbroadcasting.com](https://github.com/JupiterBroadcastin
 ```
 
 ```sh
-hugo mod get github.com/JupiterBroadcasting/jb-hugo-theme@<commit>
+hugo mod get github.com/JupiterBroadcasting/jb-hugo-theme@v1.0.0
 ```
 
 Requires Hugo >= 0.169.0 and Go (Hugo Modules use it to fetch). Defaults for every param the theme reads are in
@@ -53,5 +53,5 @@ site.
 
 - `ci.yml`: every PR builds the archive site against the PR's theme (module replacement) and runs its
   e2e tests. The main site doesn't import this module yet, so it isn't tested.
-- `release.yml`: manual release, see above. Its version check is tested with
-  `python3 -m unittest discover -s .github/scripts`.
+- `release.yml`: manual release, see above. Its version check runs as the `Release scripts` job in `ci.yml`;
+  locally: `python3 -m unittest discover -s .github/scripts`.
