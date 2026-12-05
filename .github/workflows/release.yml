@@ -1,0 +1,44 @@
+# Tags the default branch and publishes a GitHub release with generated notes. Sites pin these tags as Hugo Module
+# versions, so the tag must be vMAJOR.MINOR.PATCH SemVer.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Tag to create, e.g. v1.2.0 or v1.2.0-rc.1
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Release ${{ inputs.version }}
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout theme
+        uses: actions/checkout@v7
+
+      - name: Check tag doesn't exist
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/${VERSION}" > /dev/null; then
+            echo "::error::Tag ${VERSION} already exists"
+            exit 1
+          fi
+
+      - name: Check version is SemVer and newer than the latest release
+        run: |
+          latest=$(gh release view --json tagName --jq .tagName || true)
+          python3 .github/scripts/check_version.py "${VERSION}" ${latest:+"$latest"}
+
+      - name: Create release
+        run: |
+          prerelease=()
+          [[ "${VERSION%%+*}" == *-* ]] && prerelease=(--prerelease)
+          gh release create "${VERSION}" --target "${GITHUB_SHA}" --title "${VERSION}" --generate-notes "${prerelease[@]}"

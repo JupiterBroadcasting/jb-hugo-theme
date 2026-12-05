@@ -12,6 +12,16 @@ env:
   THEME_MODULE: github.com/JupiterBroadcasting/jb-hugo-theme
 
 jobs:
+  release-scripts:
+    name: Release scripts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout theme
+        uses: actions/checkout@v7
+
+      - name: Test the release version check
+        run: python3 -m unittest discover -v -s .github/scripts
+
   e2e:
     name: ${{ matrix.site }}
     runs-on: ubuntu-latest

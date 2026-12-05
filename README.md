@@ -15,7 +15,7 @@ Shared theme for [jupiterbroadcasting.com](https://github.com/JupiterBroadcastin
 ```
 
 ```sh
-hugo mod get github.com/JupiterBroadcasting/jb-hugo-theme@<commit>
+hugo mod get github.com/JupiterBroadcasting/jb-hugo-theme@v1.0.0
 ```
 
 Requires Hugo >= 0.169.0 and Go (Hugo Modules use it to fetch). Defaults for every param the theme reads are in
@@ -27,8 +27,14 @@ The theme also ships the emoji-tag content adapter (`content/tags/_content.gotmp
 
 ## Branches and releases
 
-All theme PRs merge into `main`, the default branch. Each site pins an exact theme commit in `go.mod` and updates it by
+All theme PRs merge into `main`, the default branch. Each site pins a theme release in `go.mod` and updates it by
 hand, so a merge reaches a site only when that site moves its pin.
+
+To release: in the Actions tab, pick **Release** → **Run workflow** on `main` and enter the next version, e.g.
+`v1.2.0` (`gh workflow run release.yml -f version=v1.2.0` does the same). It checks the version is `vMAJOR.MINOR.PATCH`
+SemVer (`-rc.1` style suffixes become pre-releases), that the tag is new and newer than the latest release, then tags
+`main` and publishes the release with generated notes. Then open a PR in each site that runs
+`hugo mod get github.com/JupiterBroadcasting/jb-hugo-theme@vX.Y.Z` and `hugo mod tidy`. Releases so far are listed on the [releases page](https://github.com/JupiterBroadcasting/jb-hugo-theme/releases).
 
 ## Local development
 
@@ -47,3 +53,5 @@ site.
 
 - `ci.yml`: every PR builds the archive site against the PR's theme (module replacement) and runs its
   e2e tests. The main site doesn't import this module yet, so it isn't tested.
+- `release.yml`: manual release, see above. Its version check runs as the `Release scripts` job in `ci.yml`;
+  locally: `python3 -m unittest discover -s .github/scripts`.
