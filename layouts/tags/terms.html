@@ -1,19 +1,57 @@
 {{ define "main" }}
+{{ $tags := .Site.Taxonomies.tags }}
+{{ $letters := "abcdefghijklmnopqrstuvwxyz" }}
+{{ $present := slice }}
+{{ range $key, $_ := $tags }}
+  {{ $c := lower (substr $key 0 1) }}
+  {{ if and (in $letters $c) (not (in $present $c)) }}{{ $present = $present | append $c }}{{ end }}
+{{ end }}
 <div class="px-4 container">
-  <h1 class="title">{{.Title}}</h1>
+  <h1 class="title">{{ .Title }}</h1>
+  <p class="subtitle">{{ len $tags | lang.FormatNumber 0 }} tags, by <a href="#popular">most used</a> or <a href="#a-z">A–Z</a></p>
 </div>
 
 <div class="py-4 container">
-  <div class="column is-full content">
-    {{.Content}}
-    <div class="tags">
-      {{ range sort .Site.Taxonomies.tags }}
-      <span class="tag">
-        <!-- urlquery found here: https://discourse.gohugo.io/t/url-encoding-percent-encoding-with-hugo/16546/13 -->
-        <a href='{{ replace .Page.Permalink "#" "%23" }}'>{{ .Page.Data.Term }} ({{ .Count }})</a>
-        </span>
+  <div class="column is-full content tags-index">
+    {{ .Content }}
+    <h2 class="title is-4" id="popular">Most used</h2>
+    {{ $band := 0 }}
+    {{ range $tags.ByCount }}
+      {{ if lt .Count 10 }}{{ break }}{{ end }}
+      {{ $b := cond (ge .Count 100) 100 (cond (ge .Count 50) 50 (cond (ge .Count 25) 25 10)) }}
+      {{ if ne $b $band }}
+        {{ if $band }}</div>{{ end }}
+        <h3 class="title is-6" id="popular-{{ $b }}">{{ index (dict "100" "100+" "50" "50–99" "25" "25–49" "10" "10–24") (string $b) }} episodes</h3>
+        <div class="tags">
+        {{ $band = $b }}
       {{ end }}
+      {{ partial "tags/term-link.html" . }}
+    {{ end }}
+    {{ if $band }}</div>{{ end }}
+
+    <h2 class="title is-4" id="a-z">A–Z</h2>
+    <nav class="buttons are-small" aria-label="Jump to a letter">
+      <a class="button" href="#letter-other">0–9 &amp; symbols</a>
+      {{ range $present }}<a class="button" href="#letter-{{ . }}">{{ upper . }}</a>{{ end }}
+    </nav>
+    <h3 class="title is-5" id="letter-other">0–9 &amp; symbols</h3>
+    <div class="tags">
+      {{ range $key, $t := $tags }}{{ if not (in $letters (lower (substr $key 0 1))) }}{{ partial "tags/term-link.html" $t }}{{ end }}{{ end }}
     </div>
+    {{ $cur := "" }}
+    {{ range $key, $t := $tags }}
+      {{ $c := lower (substr $key 0 1) }}
+      {{ if in $letters $c }}
+        {{ if ne $c $cur }}
+          {{ if $cur }}</div>{{ end }}
+          <h3 class="title is-5" id="letter-{{ $c }}">{{ upper $c }}</h3>
+          <div class="tags">
+          {{ $cur = $c }}
+        {{ end }}
+        {{ partial "tags/term-link.html" $t }}
+      {{ end }}
+    {{ end }}
+    {{ if $cur }}</div>{{ end }}
   </div>
 </div>
 {{ end }}
